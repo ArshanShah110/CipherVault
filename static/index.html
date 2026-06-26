@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CipherVault</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">⛓️ CipherVault</div>
+      <div class="subtitle">Zero Knowledge Blockchain Platform</div>
+    </div>
+  </header>
+
+  <!-- TABS -->
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="switchTab('tornado')">🌀 Tornado Cash</button>
+    <button class="tab-btn"        onclick="switchTab('pin')">🔐 PIN ZKP</button>
+    <button class="tab-btn"        onclick="switchTab('merkle')">🌳 Merkle Tree</button>
+  </nav>
+
+  <main>
+
+    <!-- ═══════════════════════════════════════════════════
+         TAB 1: TORNADO CASH
+    ═══════════════════════════════════════════════════ -->
+    <section id="tab-tornado" class="tab-content active">
+      <div class="card">
+        <h2>🌀 Privacy-Preserving Transaction System</h2>
+        <p class="desc">Inspired by Tornado Cash — uses SHA-256 commitments and Zero-Knowledge Proofs to make deposits and withdrawals unlinkable.</p>
+        <button class="run-btn" onclick="runTornado()">▶ Run Demo</button>
+      </div>
+
+      <div id="tornado-result" class="result-area hidden">
+
+        <div class="section-title">📥 Phase 1 — Deposits</div>
+        <div id="tornado-deposits" class="cards-row"></div>
+
+        <div class="section-title">🌀 Mixing Pool (What Blockchain Shows)</div>
+        <div id="tornado-pool" class="pool-box"></div>
+
+        <div class="section-title">📤 Phase 2 — Withdrawals</div>
+        <div id="tornado-withdrawals" class="cards-row"></div>
+
+        <div class="section-title">🚨 Phase 3 — Attack Simulations</div>
+        <div id="tornado-attacks" class="cards-row"></div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════
+         TAB 2: PIN ZKP
+    ═══════════════════════════════════════════════════ -->
+    <section id="tab-pin" class="tab-content">
+      <div class="card">
+        <h2>🔐 4-Digit PIN Zero-Knowledge Proof</h2>
+        <p class="desc">Prover proves they know PIN 7392 without revealing it. 100 rounds are run and cheating probability is calculated.</p>
+        <button class="run-btn" onclick="runPinZKP()">▶ Run 100 Rounds</button>
+      </div>
+
+      <div id="pin-result" class="result-area hidden">
+
+        <div class="stats-row">
+          <div class="stat-box green">
+            <div class="stat-label">✅ Honest Prover</div>
+            <div class="stat-value" id="pin-honest">—</div>
+            <div class="stat-sub">rounds passed / 100</div>
+          </div>
+          <div class="stat-box red">
+            <div class="stat-label">❌ Cheating Prover</div>
+            <div class="stat-value" id="pin-cheat">—</div>
+            <div class="stat-sub">rounds passed / 100</div>
+          </div>
+          <div class="stat-box blue">
+            <div class="stat-label">🎲 Cheat Probability</div>
+            <div class="stat-value" id="pin-prob">—</div>
+            <div class="stat-sub">(0.5)^100 ≈ ZERO</div>
+          </div>
+        </div>
+
+        <div class="section-title">🔍 First 10 Rounds Preview</div>
+        <table class="data-table">
+          <thead><tr><th>Round</th><th>Honest Prover</th><th>Cheating Prover</th></tr></thead>
+          <tbody id="pin-rounds"></tbody>
+        </table>
+
+        <div class="section-title">📄 Why is This Zero-Knowledge?</div>
+        <div id="pin-explanation" class="explanation-box"></div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════
+         TAB 3: MERKLE TREE
+    ═══════════════════════════════════════════════════ -->
+    <section id="tab-merkle" class="tab-content">
+      <div class="card">
+        <h2>🌳 Merkle Tree — Anonymity Set</h2>
+        <p class="desc">10 users deposit into a Merkle Tree. Withdrawals are verified using sibling hash proofs — without revealing which leaf was spent.</p>
+        <button class="run-btn" onclick="runMerkle()">▶ Build & Verify Tree</button>
+      </div>
+
+      <div id="merkle-result" class="result-area hidden">
+
+        <div class="section-title">🌳 Tree Structure</div>
+        <div id="merkle-tree-display"></div>
+
+        <div class="section-title">✅ Leaf Verifications (Index 0, 4, 9)</div>
+        <div id="merkle-verifications" class="cards-row"></div>
+
+        <div class="section-title">🚨 Fake Leaf Attack</div>
+        <div id="merkle-attack"></div>
+
+        <div class="section-title">📄 Critical Question — Can Outsider Find Which Leaf Was Spent?</div>
+        <div id="merkle-answer" class="explanation-box"></div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- LOADER -->
+  <div id="loader" class="loader hidden">
+    <div class="spinner"></div>
+    <p>Running cryptographic operations...</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
